@@ -17,6 +17,18 @@ checks the results against the challenge rules, and asks a human before any irre
 
 Then open **http://127.0.0.1:8000**. The first run creates `.venv` and installs `requirements.txt`.
 
+### Gradio UI & Google Colab
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/StackOverflowed512/challenge-concierge-agent/blob/main/Challenge_Concierge_Colab.ipynb)
+
+Run the **Gradio** frontend locally:
+
+```powershell
+.\.venv\Scripts\python gradio_app.py
+```
+
+Or open `Challenge_Concierge_Colab.ipynb` in **Google Colab** and run the cells top-to-bottom to launch the Gradio UI with a public `*.gradio.live` share link. (`MISTRAL_API_KEY` is optional via Colab Secrets; without it, the built-in offline planner runs the full LangGraph workflow.)
+
 Manual alternative:
 
 ```powershell
