@@ -5,6 +5,7 @@ data/
 .env
 .pytest_cache/
 .claude/
+.gradio/
 *.log
 # Challenge requirement documents (not part of the code)
 *.pdf

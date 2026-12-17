@@ -118,6 +118,29 @@ def test_gradio_jury_auth_and_tabs(fresh):
     assert "Challenge Rules" in ga.get_info()
 
 
+def test_gradio_api_key_settings(fresh, monkeypatch):
+    from app import config
+
+    monkeypatch.delenv("MISTRAL_API_KEY", raising=False)
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+
+    # Empty key + auto -> offline
+    html_off = ga.apply_llm_settings("auto", "")
+    assert "offline" in html_off
+
+    # Supplying a Mistral key via UI switches to mistral without echoing the raw key
+    secret = "mistral-test-secret-12345"
+    html_m = ga.apply_llm_settings("mistral", secret)
+    assert "mistral" in html_m
+    assert secret not in html_m
+    assert config.llm_provider() == "mistral"
+
+    # Switching back to offline overrides cleanly
+    html_back = ga.apply_llm_settings("offline", "")
+    assert "offline" in html_back
+    assert config.llm_provider() == "offline"
+
+
 def test_colab_notebook_valid_json():
     nb_path = Path(__file__).resolve().parent.parent / "Challenge_Concierge_Colab.ipynb"
     data = json.loads(nb_path.read_text(encoding="utf-8"))
@@ -126,5 +149,6 @@ def test_colab_notebook_valid_json():
     code_sources = "\n".join(
         "".join(c["source"]) for c in data["cells"] if c["cell_type"] == "code"
     )
-    assert "gradio_app" in code_sources
-    assert "launch_gradio" in code_sources
+    assert "%%writefile /content/challenge-concierge-agent/gradio_app.py" in code_sources
+    assert "apply_llm_settings" in code_sources
+    assert "launch_gradio(share=True)" in code_sources

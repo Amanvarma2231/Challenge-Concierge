@@ -19,7 +19,7 @@ Then open **http://127.0.0.1:8000**. The first run creates `.venv` and installs 
 
 ### Gradio UI & Google Colab
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/StackOverflowed512/challenge-concierge-agent/blob/main/Challenge_Concierge_Colab.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Amanvarma2231/Challenge-Concierge/blob/main/Challenge_Concierge_Colab.ipynb)
 
 Run the **Gradio** frontend locally:
 
